@@ -55,7 +55,7 @@ class DatabaseView: UIView {
         super.init(frame: frame)
         self.databaseURL = databaseURL
         commonInit(databasePath: databaseURL.path)
-        if let image = ViewController.previewImages[databaseURL.path]
+        if let image = ScanViewController.previewImages[databaseURL.path]
         {
             self.coverImageView.image = image
         }
@@ -65,7 +65,7 @@ class DatabaseView: UIView {
                 let downloadedImage = getPreviewImage(databasePath: databaseURL.path)
                 DispatchQueue.main.async {
                     self.coverImageView.image = downloadedImage
-                    ViewController.previewImages[databaseURL.path] = downloadedImage
+                    ScanViewController.previewImages[databaseURL.path] = downloadedImage
                 }
             }
         }
@@ -74,7 +74,7 @@ class DatabaseView: UIView {
   private func commonInit(databasePath: String) {
     
     // Setup the background
-    backgroundColor = .black
+    backgroundColor = UIColor(red: 0.051, green: 0.106, blue: 0.165, alpha: 1.0)
     // Create the cover image view
     coverImageView = UIImageView()
     coverImageView.translatesAutoresizingMaskIntoConstraints = false
@@ -132,10 +132,10 @@ class DatabaseView: UIView {
     
     func highlightDatabase(_ didHighlightView: Bool) {
       if didHighlightView == true {
-        backgroundColor = .white
-        textLabel.textColor = .black
+        backgroundColor = UIColor(red: 0.129, green: 0.588, blue: 0.953, alpha: 1.0)
+        textLabel.textColor = .white
       } else {
-        backgroundColor = .black
+        backgroundColor = UIColor(red: 0.051, green: 0.106, blue: 0.165, alpha: 1.0)
         textLabel.textColor = .white
       }
     }

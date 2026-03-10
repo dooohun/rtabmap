@@ -86,7 +86,13 @@
 		4E3525672DE4C72D00F39D8F /* libamd.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 4E3525662DE4C72D00F39D8F /* libamd.a */; };
 		4E8B155426273A580037FC53 /* Zip in Frameworks */ = {isa = PBXBuildFile; productRef = 4E8B155326273A580037FC53 /* Zip */; };
 		4EB1A66625A0D90B0043C7BF /* RTABMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EB1A66525A0D90B0043C7BF /* RTABMap.swift */; };
-		4EE016B3259BE441008CCE65 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EE016AF259BE441008CCE65 /* ViewController.swift */; };
+		AA0001012DE5000000000001 /* MainTabBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0001022DE5000000000001 /* MainTabBarController.swift */; };
+		AA0001032DE5000000000002 /* BuildingListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0001042DE5000000000002 /* BuildingListViewController.swift */; };
+		AA0001092DE5000000000005 /* BuildingAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000110ADE5000000000005 /* BuildingAPIService.swift */; };
+		AA0001112DE5000000000006 /* BuildingDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0001122DE5000000000006 /* BuildingDetailViewController.swift */; };
+		AA0001052DE5000000000003 /* UIColor+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0001062DE5000000000003 /* UIColor+Extension.swift */; };
+		AA0001072DE5000000000004 /* UIKit+DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0001082DE5000000000004 /* UIKit+DesignSystem.swift */; };
+		4EE016B3259BE441008CCE65 /* ScanViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EE016AF259BE441008CCE65 /* ScanViewController.swift */; };
 		4EE016B4259BE441008CCE65 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EE016B0259BE441008CCE65 /* SceneDelegate.swift */; };
 		4EE016B9259BE449008CCE65 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EE016B8259BE449008CCE65 /* AppDelegate.swift */; };
 		4EE016C3259BE464008CCE65 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 4EE016BF259BE464008CCE65 /* Main.storyboard */; };
@@ -188,7 +194,13 @@
 		4EB1A66525A0D90B0043C7BF /* RTABMap.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = RTABMap.swift; path = RTABMapApp/RTABMap.swift; sourceTree = "<group>"; };
 		4ED73AD02D7FECF3007899C2 /* liblaszip.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = liblaszip.a; path = RTABMapApp/Libraries/lib/liblaszip.a; sourceTree = "<group>"; };
 		4EE015C2259A2AF0008CCE65 /* RTABMapApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RTABMapApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		4EE016AF259BE441008CCE65 /* ViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = ViewController.swift; path = RTABMapApp/ViewController.swift; sourceTree = "<group>"; };
+		AA0001022DE5000000000001 /* MainTabBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MainTabBarController.swift; path = RTABMapApp/MainTabBarController.swift; sourceTree = "<group>"; };
+		AA0001042DE5000000000002 /* BuildingListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = BuildingListViewController.swift; path = RTABMapApp/BuildingListViewController.swift; sourceTree = "<group>"; };
+		AA000110ADE5000000000005 /* BuildingAPIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = BuildingAPIService.swift; path = RTABMapApp/BuildingAPIService.swift; sourceTree = "<group>"; };
+		AA0001122DE5000000000006 /* BuildingDetailViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = BuildingDetailViewController.swift; path = RTABMapApp/BuildingDetailViewController.swift; sourceTree = "<group>"; };
+		AA0001062DE5000000000003 /* UIColor+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "UIColor+Extension.swift"; path = "RTABMapApp/UIColor+Extension.swift"; sourceTree = "<group>"; };
+		AA0001082DE5000000000004 /* UIKit+DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "UIKit+DesignSystem.swift"; path = "RTABMapApp/UIKit+DesignSystem.swift"; sourceTree = "<group>"; };
+		4EE016AF259BE441008CCE65 /* ScanViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = ScanViewController.swift; path = RTABMapApp/ScanViewController.swift; sourceTree = "<group>"; };
 		4EE016B0259BE441008CCE65 /* SceneDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = SceneDelegate.swift; path = RTABMapApp/SceneDelegate.swift; sourceTree = "<group>"; };
 		4EE016B8259BE449008CCE65 /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = RTABMapApp/AppDelegate.swift; sourceTree = "<group>"; };
 		4EE016BC259BE45C008CCE65 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = RTABMapApp/Info.plist; sourceTree = "<group>"; };
@@ -477,7 +489,13 @@
 				4EE016B8259BE449008CCE65 /* AppDelegate.swift */,
 				4EE016E1259BE96A008CCE65 /* RTABMapApp-Bridging-Header.h */,
 				4EE016B0259BE441008CCE65 /* SceneDelegate.swift */,
-				4EE016AF259BE441008CCE65 /* ViewController.swift */,
+				4EE016AF259BE441008CCE65 /* ScanViewController.swift */,
+				AA0001022DE5000000000001 /* MainTabBarController.swift */,
+				AA0001042DE5000000000002 /* BuildingListViewController.swift */,
+				AA000110ADE5000000000005 /* BuildingAPIService.swift */,
+				AA0001122DE5000000000006 /* BuildingDetailViewController.swift */,
+				AA0001062DE5000000000003 /* UIColor+Extension.swift */,
+				AA0001082DE5000000000004 /* UIKit+DesignSystem.swift */,
 				4EE016BF259BE464008CCE65 /* Main.storyboard */,
 				4EE016C1259BE464008CCE65 /* LaunchScreen.storyboard */,
 				4EE016BC259BE45C008CCE65 /* Info.plist */,
@@ -853,7 +871,13 @@
 				4EFD0F70259F847300575D88 /* background_renderer.cc in Sources */,
 				4EFD0BC0259D50A800575D88 /* scene.cpp in Sources */,
 				4E2C516825A63119005CEDBD /* VerticalScrollerView.swift in Sources */,
-				4EE016B3259BE441008CCE65 /* ViewController.swift in Sources */,
+				4EE016B3259BE441008CCE65 /* ScanViewController.swift in Sources */,
+				AA0001012DE5000000000001 /* MainTabBarController.swift in Sources */,
+				AA0001032DE5000000000002 /* BuildingListViewController.swift in Sources */,
+				AA0001092DE5000000000005 /* BuildingAPIService.swift in Sources */,
+				AA0001112DE5000000000006 /* BuildingDetailViewController.swift in Sources */,
+				AA0001052DE5000000000003 /* UIColor+Extension.swift in Sources */,
+				AA0001072DE5000000000004 /* UIKit+DesignSystem.swift in Sources */,
 				4E2C516725A63119005CEDBD /* DatabaseView.swift in Sources */,
 				4EFD0BAA259D501E00575D88 /* triangle.cpp in Sources */,
 				4EFD0B9D259D501E00575D88 /* segment_drawable.cpp in Sources */,
@@ -1041,7 +1065,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEFINES_MODULE = YES;
-				DEVELOPMENT_TEAM = 3RRB6NV8U9;
+				DEVELOPMENT_TEAM = 63795B5D9U;
 				EXCLUDED_ARCHS = "";
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
@@ -1067,7 +1091,7 @@
 				);
 				MARKETING_VERSION = 0.22.0;
 				OTHER_CFLAGS = "";
-				PRODUCT_BUNDLE_IDENTIFIER = com.introlab.rtabmap;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kimdohun.rtabmap;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_OBJC_BRIDGING_HEADER = "RTABMapApp/$(SWIFT_MODULE_NAME)-Bridging-Header.h";
@@ -1101,7 +1125,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEFINES_MODULE = YES;
-				DEVELOPMENT_TEAM = 3RRB6NV8U9;
+				DEVELOPMENT_TEAM = 63795B5D9U;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(PROJECT_DIR)/RTABMapApp/Libraries/lib",
@@ -1128,7 +1152,7 @@
 				MARKETING_VERSION = 0.22.0;
 				ONLY_ACTIVE_ARCH = YES;
 				OTHER_CFLAGS = "";
-				PRODUCT_BUNDLE_IDENTIFIER = com.introlab.rtabmap;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kimdohun.rtabmap;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_OBJC_BRIDGING_HEADER = "RTABMapApp/$(SWIFT_MODULE_NAME)-Bridging-Header.h";

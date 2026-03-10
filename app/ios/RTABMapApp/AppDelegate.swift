@@ -49,13 +49,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         setDefaultsFromSettingsBundle()
         
-        // Override point for customization after application launch.
-        if !ARWorldTrackingConfiguration.supportsFrameSemantics(.sceneDepth) {
-            // Ensure that the device supports scene depth and present
-            //  an error-message view controller, if not.
-            let storyboard = UIStoryboard(name: "Main", bundle: nil)
-            window?.rootViewController = storyboard.instantiateViewController(withIdentifier: "unsupportedDeviceMessage")
-        }
         return true
     }
 

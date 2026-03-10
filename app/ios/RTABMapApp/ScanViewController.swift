@@ -1,5 +1,5 @@
 //
-//  ViewController.swift
+//  ScanViewController.swift
 //  GLKittutorial
 //
 //  Created by Mathieu Labbe on 2020-12-28.
@@ -16,7 +16,7 @@ extension Array {
     }
 }
 
-class ViewController: GLKViewController, ARSessionDelegate, RTABMapObserver, UIPickerViewDataSource, UIPickerViewDelegate, CLLocationManagerDelegate {
+class ScanViewController: GLKViewController, ARSessionDelegate, RTABMapObserver, UIPickerViewDataSource, UIPickerViewDelegate, CLLocationManagerDelegate {
     
     private let session = ARSession()
     private var locationManager: CLLocationManager?
@@ -32,6 +32,11 @@ class ViewController: GLKViewController, ARSessionDelegate, RTABMapObserver, UIP
     
     private var progressDialog: UIAlertController?
     var progressView : UIProgressView?
+
+    // ===== UI 개선 (Phase 7): 햅틱 피드백 =====
+    private let impactFeedback = UIImpactFeedbackGenerator(style: .medium)
+    private let notificationFeedback = UINotificationFeedbackGenerator()
+    // ==========================================
     
     var maxPolygonsPickerView: UIPickerView!
     var maxPolygonsPickerData: [Int]!
@@ -189,14 +194,31 @@ class ViewController: GLKViewController, ARSessionDelegate, RTABMapObserver, UIP
         }
     }
     
+    // ===== 기존 코드 (보존) =====
+    // func addShadow(_ view: UIView, _ offset: Int = 4)
+    // {
+    //     view.layer.shadowColor = UIColor(red: 0.082, green: 0.396, blue: 0.753, alpha: 1.0).cgColor
+    //     view.layer.shadowRadius = 3.0
+    //     view.layer.shadowOpacity = 1.0
+    //     view.layer.shadowOffset = CGSize(width: offset, height: offset)
+    //     view.layer.masksToBounds = false
+    // }
+    // ============================
+
+    // ===== UI 개선 (Phase 3) =====
     func addShadow(_ view: UIView, _ offset: Int = 4)
     {
-        view.layer.shadowColor = UIColor.black.cgColor
-        view.layer.shadowRadius = 3.0
-        view.layer.shadowOpacity = 1.0
-        view.layer.shadowOffset = CGSize(width: offset, height: offset)
+        if offset == 0 {
+            view.layer.shadowColor = UIColor.black.cgColor
+            view.layer.shadowRadius = 4.0
+            view.layer.shadowOpacity = 0.10
+            view.layer.shadowOffset = CGSize(width: 0, height: 2)
+        } else {
+            view.layer.applySoftShadow()
+        }
         view.layer.masksToBounds = false
     }
+    // ==============================
     
     override func viewDidLoad() {
         
@@ -204,31 +226,91 @@ class ViewController: GLKViewController, ARSessionDelegate, RTABMapObserver, UIP
         
         super.viewDidLoad()
         // Do any additional setup after loading the view.
-        
+
+        self.view.tintColor = .primaryBlue
+
+        // ===== UI 개선 (Phase 6): 모든 UIAlertController에 tintColor 일괄 적용 =====
+        UIView.appearance(whenContainedInInstancesOf: [UIAlertController.self]).tintColor = .primaryBlue
+        // =========================================================================
+
+        // ===== UI 개선 (Phase 7): 햅틱 피드백 준비 =====
+        impactFeedback.prepare()
+        notificationFeedback.prepare()
+        // ==============================================
+
         self.toastLabel.isHidden = true
         session.delegate = self
         
-        addShadow(stopButton)
-        addShadow(recordButton)
-        addShadow(menuButton)
-        addShadow(viewButton)
         addShadow(newScanButtonLarge)
-        addShadow(libraryButton)
-        addShadow(closeVisualizationButton)
-        addShadow(stopCameraButton)
-        addShadow(stopMeasuringButton)
-        addShadow(teleportButton)
-        addShadow(addMeasureButton)
-        addShadow(removeMeasureButton)
-        addShadow(measuringModeButton)
-        addShadow(exportOBJPLYButton)
-        
+
         addShadow(statusLabel, 0)
         addShadow(toastLabel, 0)
         
         addShadow(orthoDistanceSlider, 0)
         addShadow(orthoGridSlider, 0)
-        
+
+        // ===== UI 개선 (Phase 2): 모던 아이콘 버튼 스타일 =====
+        stopButton.applyModernIconStyle()
+        stopButton.addTapAnimation()
+
+        recordButton.applyModernIconStyle()
+        recordButton.tintColor = .systemRed
+        recordButton.addTapAnimation()
+
+        menuButton.applyModernIconStyle()
+        menuButton.addTapAnimation()
+
+        viewButton.applyModernIconStyle()
+        viewButton.addTapAnimation()
+
+        libraryButton.applyModernIconStyle()
+        libraryButton.addTapAnimation()
+
+        teleportButton.applyModernIconStyle()
+        teleportButton.tintColor = .lightBlue
+        teleportButton.addTapAnimation()
+
+        addMeasureButton.applyModernIconStyle()
+        addMeasureButton.addTapAnimation()
+
+        removeMeasureButton.applyModernIconStyle()
+        removeMeasureButton.addTapAnimation()
+
+        measuringModeButton.applyModernIconStyle()
+        measuringModeButton.addTapAnimation()
+        // ===== UI 개선 (Phase 2): 모던 텍스트 버튼 스타일 =====
+        closeVisualizationButton.applyModernTextButtonStyle()
+        closeVisualizationButton.addTapAnimation()
+
+        stopCameraButton.applyModernTextButtonStyle()
+        stopCameraButton.addTapAnimation()
+
+        stopMeasuringButton.applyModernTextButtonStyle()
+        stopMeasuringButton.addTapAnimation()
+
+        exportOBJPLYButton.applyModernTextButtonStyle()
+        exportOBJPLYButton.addTapAnimation()
+        // ===== UI 개선 (Phase 2): newScanButtonLarge 특별 처리 =====
+        newScanButtonLarge.backgroundColor = .clear
+        newScanButtonLarge.tintColor = .white
+        newScanButtonLarge.layer.cornerRadius = 20
+        newScanButtonLarge.layer.applySoftShadow()
+        newScanButtonLarge.addTapAnimation()
+        // ============================================================
+
+        // ===== UI 개선 (Phase 4): 라벨 스타일 =====
+        statusLabel.font = .appStatus()
+        statusLabel.backgroundColor = UIColor.black.withAlphaComponent(0.5)
+        statusLabel.layer.cornerRadius = 8
+        statusLabel.layer.masksToBounds = true
+
+        toastLabel.font = .appToast()
+        toastLabel.backgroundColor = UIColor.black.withAlphaComponent(0.7)
+        toastLabel.layer.cornerRadius = 12
+        toastLabel.layer.masksToBounds = true
+        toastLabel.textAlignment = .center
+        // ==========================================
+
         depthSupported = ARWorldTrackingConfiguration.supportsFrameSemantics(.sceneDepth)
         
         rtabmap = RTABMap()
@@ -1044,7 +1126,7 @@ class ViewController: GLKViewController, ARSessionDelegate, RTABMapObserver, UIP
         ])
 
         menuButton.menu = UIMenu(title: "", children: [fileMenu, settingsMenu])
-        menuButton.addTarget(self, action: #selector(ViewController.menuOpened(_:)), for: .menuActionTriggered)
+        menuButton.addTarget(self, action: #selector(ScanViewController.menuOpened(_:)), for: .menuActionTriggered)
         
         // Camera menu
         let renderingMenu = UIMenu(title: "Rendering", options: .displayInline, children: [
@@ -1120,7 +1202,7 @@ class ViewController: GLKViewController, ARSessionDelegate, RTABMapObserver, UIP
         viewMenuChildren.append(renderingMenu)
         viewMenuChildren.append(cloudMeshMenu)
         viewButton.menu = UIMenu(title: "", children: viewMenuChildren)
-        viewButton.addTarget(self, action: #selector(ViewController.menuOpened(_:)), for: .menuActionTriggered)
+        viewButton.addTarget(self, action: #selector(ScanViewController.menuOpened(_:)), for: .menuActionTriggered)
     }
     
     @IBAction func menuOpened(_ sender:UIButton)
@@ -1860,6 +1942,7 @@ class ViewController: GLKViewController, ARSessionDelegate, RTABMapObserver, UIP
             
             self.openedDatabasePath = URL(fileURLWithPath: filePath)
             
+            self.notificationFeedback.notificationOccurred(.success)
             let alert = UIAlertController(title: "Database saved!", message: String(format: "Database \"%@\" successfully saved!", fileName), preferredStyle: .alert)
             let yes = UIAlertAction(title: "OK", style: .default) {
                 (UIAlertAction) -> Void in
@@ -2001,6 +2084,7 @@ class ViewController: GLKViewController, ARSessionDelegate, RTABMapObserver, UIP
                         else
                         {
                             self.updateState(state: previousState);
+                            self.notificationFeedback.notificationOccurred(.error)
                             self.showToast(message: "Exporting map failed!", seconds: 4)
                         }
                     })
@@ -2440,6 +2524,7 @@ class ViewController: GLKViewController, ARSessionDelegate, RTABMapObserver, UIP
                 }
                 if(success)
                 {
+                    self.notificationFeedback.notificationOccurred(.success)
                     let alertShare = UIAlertController(title: "Mesh/Cloud Saved!", message: "\(fileName+(isLAZ ? ".laz" : ".zip")) (\(zipFileUrl.fileSizeString) successfully exported in Documents of RTAB-Map! Share it?", preferredStyle: .alert)
                     let alertActionYes = UIAlertAction(title: "Yes", style: .default) {
                         (UIAlertAction) -> Void in
@@ -2507,7 +2592,7 @@ class ViewController: GLKViewController, ARSessionDelegate, RTABMapObserver, UIP
         alertController.view.heightAnchor.constraint(equalToConstant: 600).isActive = true
         alertController.view.widthAnchor.constraint(equalToConstant: 400).isActive = true
 
-        customView.backgroundColor = .darkGray
+        customView.backgroundColor = UIColor(red: 0.051, green: 0.106, blue: 0.165, alpha: 1.0)
 
         let selectAction = UIAlertAction(title: "Select", style: .default) { (action) in
             self.openDatabase(fileUrl: self.databases[self.currentDatabaseIndex])
@@ -2521,10 +2606,12 @@ class ViewController: GLKViewController, ARSessionDelegate, RTABMapObserver, UIP
 
     //MARK: Actions   
     @IBAction func stopAction(_ sender: UIButton) {
+        impactFeedback.impactOccurred()
         stopMapping(ignoreSaving: false)
     }
 
     @IBAction func recordAction(_ sender: UIButton) {
+        impactFeedback.impactOccurred()
         rtabmap?.setPausedMapping(paused: false);
         lowMemoryWarningShown = false
         updateState(state: .STATE_MAPPING)
@@ -2592,7 +2679,7 @@ func clearBackgroundColor(of view: UIView) {
     }
 }
 
-extension ViewController: GLKViewControllerDelegate {
+extension ScanViewController: GLKViewControllerDelegate {
     
     // OPENGL UPDATE
     func glkViewControllerUpdate(_ controller: GLKViewController) {
@@ -2658,7 +2745,7 @@ extension DispatchQueue {
     }
 }
 
-extension ViewController: VerticalScrollerViewDelegate {
+extension ScanViewController: VerticalScrollerViewDelegate {
     func verticalScrollerView(_ horizontalScrollerView: VerticalScrollerView, didSelectViewAt index: Int) {
     //1
     let previousDatabaseView = horizontalScrollerView.view(at: currentDatabaseIndex) as! DatabaseView
@@ -2672,7 +2759,7 @@ extension ViewController: VerticalScrollerViewDelegate {
   }
 }
 
-extension ViewController: VerticalViewDataSource {
+extension ScanViewController: VerticalViewDataSource {
   func numberOfViews(in horizontalScrollerView: VerticalScrollerView) -> Int {
     return databases.count
   }
@@ -2693,7 +2780,7 @@ extension ViewController: VerticalViewDataSource {
   }
 }
 
-extension ViewController: DatabaseViewDelegate {
+extension ScanViewController: DatabaseViewDelegate {
     func databaseShared(databaseURL: URL) {
         self.dismiss(animated: true)
         self.shareFile(databaseURL)
